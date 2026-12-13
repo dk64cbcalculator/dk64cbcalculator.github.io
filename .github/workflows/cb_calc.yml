@@ -52,7 +52,8 @@ jobs:
       run: |
         git clone --depth 1 https://github.com/2dos/DK64-Randomizer
         git clone --depth 1 https://github.com/2dos/DK64-Randomizer -b master DK64-Randomizer-v5
-        pip install pytest requests protobuf
+        pip install -r DK64-Randomizer/requirements.txt
+        pip install pytest requests
 
     - name: Run tests
       run: python tests.py

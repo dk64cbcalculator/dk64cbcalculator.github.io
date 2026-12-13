@@ -383,7 +383,7 @@ const requirement_data = {
         "Chunky": [
             new Requirement(20, [[]]), // 1 bunch in BeyondHatch; 1 bunch, 10 bananas in FranticFactoryStart
             new Requirement(10, [[Moves.Pineapple]]), // 1 balloon in FranticFactoryStart
-            new Requirement(15, [[Moves.Punch, Moves.FactoryDarkRoomGrate]]), // 3 bunches in BeyondHatch
+            new Requirement(15, [[Moves.Punch, Moves.FactoryDarkRoomGrate]]), // 3 bunches in DarkRoom
             new Requirement(5, [ // 1 bunch in Testing
                 [Moves.AllWarps],
                 [Moves.Climbing, Moves.FactoryTesting],

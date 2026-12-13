@@ -31,7 +31,7 @@ jobs:
       run: |
         git clone --depth 1 https://github.com/2dos/DK64-Randomizer
         git clone --depth 1 https://github.com/2dos/DK64-Randomizer -b master DK64-Randomizer-v5
-        pip install protobuf
+        pip install -r DK64-Randomizer/requirements.txt
         python import_settings_string.py "$SETTINGS" "$NAME" "$KEY"
 
     - name: Open a pull request

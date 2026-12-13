@@ -89,10 +89,10 @@
         "starting_moves": [
             "Climbing",
             "Slam",
-            "Oranges",
-            "Barrels",
             "Vines",
-            "Diving"
+            "Diving",
+            "Oranges",
+            "Barrels"
         ],
         "full_medal": 75
     },

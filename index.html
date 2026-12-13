@@ -1024,13 +1024,37 @@
                 highlightedItem = newItem;
             }
 
+            function getIssueUrl() {
+                const level = document.getElementById("medal-level");
+                const kong = document.getElementById("medal-kong").value;
+                const level_name = level.options[level.selectedIndex].text;
+                const body = [
+                    `Level: ${level_name}`,
+                    `Kong: ${kong}`,
+                    `Medal requirement: ${getMedalRequirement()}`,
+                    `Settings string: \`${convertSettingsToString()}\``,
+                    "",
+                    "Please describe your issue:",
+                    "",
+                ].join("\n");
+                const params = new URLSearchParams({ title: `${kong} ${level.value}: `, body });
+                return `https://github.com/dk64cbcalculator/dk64cbcalculator.github.io/issues/new?${params}`;
+            }
+
             movesToHTML = (list) => {
                 const container = document.createElement("div");
                 container.classList.add("card", "mb-3");
 
                 const header = document.createElement("div");
-                header.className = "card-header";
+                header.className = "card-header d-flex";
                 header.innerText = "Required Moves";
+
+                const report = document.createElement("a");
+                report.className = "small text-body-secondary text-decoration-none ms-auto";
+                report.target = "_blank";
+                report.href = getIssueUrl();
+                report.innerHTML = `<i class="fa-brands fa-github"></i> Report an issue`;
+                header.appendChild(report);
                 container.appendChild(header);
 
                 const ul = document.createElement("ul");

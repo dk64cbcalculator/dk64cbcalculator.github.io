@@ -439,7 +439,7 @@ const requirement_data = {
             ]),
         ],
         "Diddy": [
-            new Requirement(10, [[]]), // 2 bunches in GloomyGalleonStart
+            new Requirement(10, [[Moves.Cannons]]), // 2 bunches in GloomyGalleonStart
             new Requirement(36, [ // 10 bananas, 4 bunches, 6 bananas in ShipyardUnderwater
                 [Moves.Diving, Moves.AllWarps],
                 [Moves.Diving, Moves.GalleonPeanut],
@@ -461,7 +461,7 @@ const requirement_data = {
                 [Moves.Diving, Moves.Peanut, Moves.GalleonPeanut, Moves.GalleonTreasure],
             ]),
             new Requirement(14, [ // 2 bunches, 4 bananas in GuitarShip
-                [Moves.Diving, Moves.Guitar, Moves.AllWarps, Moves.LoweredWater],
+                [Moves.Diving, Moves.Guitar, Moves.AllWarps],
                 [Moves.Diving, Moves.Guitar, Moves.LoweredWater, Moves.GalleonPeanut],
             ]),
         ],
@@ -489,7 +489,7 @@ const requirement_data = {
                 [Moves.Diving, Moves.RaisedWater, Moves.GalleonPeanut, Moves.GalleonTreasure],
             ]),
             new Requirement(15, [ // 3 bunches in TromboneShip
-                [Moves.Diving, Moves.Trombone, Moves.AllWarps, Moves.LoweredWater],
+                [Moves.Diving, Moves.Trombone, Moves.AllWarps],
                 [Moves.Diving, Moves.Trombone, Moves.LoweredWater, Moves.GalleonPeanut],
             ]),
             new Requirement(5, [ // 1 bunch in Shipyard
@@ -507,17 +507,12 @@ const requirement_data = {
             new Requirement(9, [[]]), // 4 bananas, 5 bananas in GloomyGalleonStart
             new Requirement(15, [[Moves.RaisedWater, Moves.GalleonCannonGame]]), // 3 bunches in GalleonBeyondPineappleGate
             new Requirement(8, [ // 1 bunch, 3 bananas in GalleonPastVines
-                [Moves.Vines],
+                [Moves.Vines, Moves.Cannons],
                 [Moves.AllWarps, Moves.RaisedWater],
             ]),
             new Requirement(5, [ // 1 bunch in TreasureRoom
                 [Moves.Diving, Moves.AllWarps],
                 [Moves.Diving, Moves.GalleonPeanut, Moves.GalleonTreasure],
-            ]),
-            new Requirement(5, [ // 1 bunch in LighthouseSnideAlcove
-                [Moves.Vines, Moves.AllWarps],
-                [Moves.AllWarps, Moves.RaisedWater],
-                [Moves.RaisedWater, Moves.GalleonLighthouse],
             ]),
             new Requirement(10, [ // 2 bunches in TinyShip
                 [Moves.Diving, Moves.LevelSlam, Moves.AllWarps],
@@ -535,19 +530,24 @@ const requirement_data = {
                 [Moves.Feather, Moves.AllWarps, Moves.LoweredWater],
                 [Moves.Feather, Moves.LoweredWater, Moves.GalleonLighthouse],
             ]),
+            new Requirement(5, [ // 1 bunch in LighthouseSnideAlcove
+                [Moves.AllWarps, Moves.RaisedWater],
+                [Moves.RaisedWater, Moves.GalleonLighthouse],
+                [Moves.Vines, Moves.Cannons, Moves.AllWarps],
+            ]),
             new Requirement(10, [ // 1 balloon in LighthouseSnideAlcove
-                [Moves.Vines, Moves.Feather, Moves.AllWarps],
                 [Moves.Feather, Moves.AllWarps, Moves.RaisedWater],
                 [Moves.Feather, Moves.RaisedWater, Moves.GalleonLighthouse],
+                [Moves.Vines, Moves.Cannons, Moves.Feather, Moves.AllWarps],
             ]),
         ],
         "Chunky": [
             new Requirement(12, [[]]), // 1 bunch, 2 bananas, 5 bananas in GloomyGalleonStart
+            new Requirement(10, [[Moves.Pineapple, Moves.RaisedWater, Moves.GalleonCannonGame]]), // 1 balloon in GalleonBeyondPineappleGate
             new Requirement(3, [ // 3 bananas in GalleonPastVines
-                [Moves.Vines],
+                [Moves.Vines, Moves.Cannons],
                 [Moves.AllWarps, Moves.RaisedWater],
             ]),
-            new Requirement(10, [[Moves.Pineapple, Moves.RaisedWater, Moves.GalleonCannonGame]]), // 1 balloon in GalleonBeyondPineappleGate
             new Requirement(10, [ // 10 bananas in LighthouseUnderwater
                 [Moves.Diving, Moves.AllWarps],
                 [Moves.Diving, Moves.GalleonLighthouse],
@@ -581,8 +581,8 @@ const requirement_data = {
             new Requirement(5, [[Moves.Night]]), // 5 bananas in ThornvineArea
             new Requirement(15, [[Moves.CheckOfLegends]]), // 3 bunches in MushroomLower
             new Requirement(5, [[Moves.Slam, Moves.Day]]), // 1 bunch in GrinderRoom
-            new Requirement(10, [[Moves.LevelSlam, Moves.Coconut]]), // 1 balloon in GrinderRoom
             new Requirement(5, [[Moves.Strong, Moves.Night]]), // 1 bunch in ThornvineArea
+            new Requirement(10, [[Moves.LevelSlam, Moves.Coconut, Moves.Day]]), // 1 balloon in GrinderRoom
             new Requirement(5, [[Moves.LevelSlam, Moves.Strong, Moves.Night]]), // 1 bunch in ThornvineBarn
             new Requirement(20, [ // 2 bananas in MushroomBlastLevelExterior; 13 bananas in MushroomLowerExterior; 1 bunch in MushroomUpperExterior
                 [Moves.Climbing],
@@ -599,8 +599,8 @@ const requirement_data = {
         ],
         "Diddy": [
             new Requirement(28, [[]]), // 1 bunch, 2 bunches in FungiForestStart; 2 bunches in GiantMushroomArea; 3 bananas in MillArea
-            new Requirement(10, [[Moves.Peanut]]), // 1 balloon in SnideArea
             new Requirement(5, [[Moves.Spring]]), // 1 bunch in MillArea
+            new Requirement(10, [[Moves.Peanut, Moves.Day]]), // 1 balloon in SnideArea
             new Requirement(15, [ // 1 bunch, 10 bananas in HollowTreeArea
                 [Moves.AllWarps],
                 [Moves.ForestYellowTunnel],
@@ -656,8 +656,8 @@ const requirement_data = {
         "Tiny": [
             new Requirement(10, [[]]), // 1 bunch in FungiForestStart; 1 bunch in MushroomLower
             new Requirement(17, [[Moves.Diving]]), // 17 bananas in MillArea
-            new Requirement(10, [[Moves.Feather]]), // 1 balloon in ThornvineArea
             new Requirement(4, [[Moves.ForestGreenTunnelFeather]]), // 4 bananas in FungiForestStart
+            new Requirement(10, [[Moves.Feather, Moves.Night]]), // 1 balloon in ThornvineArea
             new Requirement(10, [[Moves.Mini, Moves.Day]]), // 2 bunches in MillChunkyTinyArea
             new Requirement(8, [ // 8 bananas in HollowTreeArea
                 [Moves.AllWarps],

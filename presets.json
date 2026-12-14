@@ -15,8 +15,9 @@
             "switchAllWarps"
         ],
         "starting_moves": [
-            "Slam",
-            "Diving"
+            "Diving",
+            "Cannons",
+            "Slam"
         ],
         "full_medal": 60,
         "half_medal": 35,
@@ -52,6 +53,7 @@
         ],
         "starting_moves": [
             "Climbing",
+            "Cannons",
             "Slam"
         ],
         "full_medal": 35,
@@ -76,9 +78,10 @@
             "switchCavesIgloo"
         ],
         "starting_moves": [
+            "Diving",
             "Climbing",
-            "Slam",
-            "Diving"
+            "Cannons",
+            "Slam"
         ],
         "full_medal": 40
     },
@@ -87,12 +90,13 @@
         "galleon_water": "Low",
         "fungi_time": "Day",
         "starting_moves": [
-            "Climbing",
-            "Slam",
             "Vines",
             "Diving",
             "Oranges",
-            "Barrels"
+            "Barrels",
+            "Climbing",
+            "Cannons",
+            "Slam"
         ],
         "full_medal": 75
     },
@@ -110,9 +114,10 @@
             "selectGalleonLighthouse"
         ],
         "starting_moves": [
+            "Vines",
             "Climbing",
-            "Slam",
-            "Vines"
+            "Cannons",
+            "Slam"
         ],
         "full_medal": 40,
         "half_medal": 20,
@@ -186,6 +191,7 @@
         ],
         "starting_moves": [
             "Climbing",
+            "Cannons",
             "Slam"
         ],
         "full_medal": 40,
@@ -231,6 +237,7 @@
             "selectCavesBoulderCave"
         ],
         "starting_moves": [
+            "Cannons",
             "Slam"
         ],
         "full_medal": 40,
@@ -260,9 +267,10 @@
             "switchCavesIgloo"
         ],
         "starting_moves": [
-            "Slam",
             "Oranges",
-            "Diving"
+            "Diving",
+            "Cannons",
+            "Slam"
         ],
         "full_medal": 100,
         "switchsanity": {
@@ -287,6 +295,7 @@
         ],
         "starting_moves": [
             "Climbing",
+            "Cannons",
             "Slam"
         ],
         "full_medal": 40,
@@ -308,6 +317,7 @@
             "switchCavesIgloo"
         ],
         "starting_moves": [
+            "Cannons",
             "Slam"
         ],
         "full_medal": 40
@@ -327,6 +337,7 @@
             "selectCavesBoulderCave"
         ],
         "starting_moves": [
+            "Cannons",
             "Slam"
         ],
         "full_medal": 70,

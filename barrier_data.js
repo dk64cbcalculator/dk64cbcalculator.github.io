@@ -39,10 +39,10 @@ Moves.GalleonTreasure = new Moves("Treasure Room Open", [
 Moves.Night = new Moves("Fungi Night", [
     [Moves.Climbing, Moves.AnyGun],
     [Moves.Cannons, Moves.AnyGun],
-    [Moves.Rocket, Moves.AnyGun],
+    [Moves.AnyGun, Moves.Rocket],
 ], true);
 Moves.Day = new Moves("Fungi Day", [
     [Moves.Climbing, Moves.AnyGun],
     [Moves.Cannons, Moves.AnyGun],
-    [Moves.Rocket, Moves.AnyGun],
+    [Moves.AnyGun, Moves.Rocket],
 ], true);

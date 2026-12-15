@@ -36,3 +36,13 @@ Moves.GalleonTreasure = new Moves("Treasure Room Open", [
     [Moves.AllWarps, Moves.RaisedWater, Moves.Enguarde],
     [Moves.RaisedWater, Moves.GalleonPeanut, Moves.Enguarde],
 ], true);
+Moves.Night = new Moves("Fungi Night", [
+    [Moves.Climbing, Moves.AnyGun],
+    [Moves.Cannons, Moves.AnyGun],
+    [Moves.Rocket, Moves.AnyGun],
+], true);
+Moves.Day = new Moves("Fungi Day", [
+    [Moves.Climbing, Moves.AnyGun],
+    [Moves.Cannons, Moves.AnyGun],
+    [Moves.Rocket, Moves.AnyGun],
+], true);

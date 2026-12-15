@@ -474,7 +474,7 @@
                 static Grape = new Moves.GunMove("Grape");
                 static Feather = new Moves.GunMove("Feather");
                 static Pineapple = new Moves.GunMove("Pineapple");
-                static CheckOfLegends = new Moves.GunMove("All 5 Guns");
+                static AllGuns = new Moves.GunMove("All 5 Guns");
                 static AnyGun = new Moves("Any Gun");
                 static ["Any Gun"] = Moves.AnyGun; // The exact name is used by dropdowns
                 // Instruments
@@ -539,8 +539,7 @@
                 static ForestGreenTunnelPineapple = new Moves("Green Tunnel Opened (Pineapple)", [[Moves.Pineapple]], true);
                 static ForestGreenTunnelFeather = new Moves("Green Tunnel Opened (Feather)", [[Moves.Feather]], true);
                 static ForestYellowTunnel = new Moves("Yellow Tunnel Opened", [[Moves.Grape]], true);
-                static Night = new Moves("Fungi Night", [[Moves.AnyGun]], true);
-                static Day = new Moves("Fungi Day", [[Moves.AnyGun]], true);
+                static CheckOfLegends = new Moves("Check of Legends", [[Moves.AllGuns, Moves.Cannons]], true);
                 static CavesIglooPads = new Moves("Caves Igloo Pads Spawned", [[Moves.Rocket]], true);
                 static CryptDKEntry = new Moves("Castle Crypt Doors", [[Moves.Coconut]], true);
                 static CryptDiddyEntry = new Moves("Castle Crypt Doors", [[Moves.Peanut]], true);
@@ -1199,7 +1198,7 @@
                 const instrument_moves = all_moves.filter(move => move instanceof Moves.InstrumentMove);
                 const expandMoves = (move_list) => {
                     move_list = move_list.slice();
-                    if (move_list.includes(Moves.CheckOfLegends)) {
+                    if (move_list.includes(Moves.AllGuns)) {
                         move_list.push(...gun_moves);
                     }
                     if (gun_moves.some(move => move_list.includes(move))) {

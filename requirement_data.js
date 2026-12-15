@@ -605,8 +605,8 @@ const requirement_data = {
                 [Moves.AllWarps],
                 [Moves.ForestYellowTunnel],
             ]),
-            new Requirement(10, [[Moves.Climbing, Moves.LevelSlam, Moves.Peanut]]), // 1 balloon in WinchRoom
             new Requirement(10, [[Moves.Guitar, Moves.Spring, Moves.Night]]), // 2 bunches in MillRafters
+            new Requirement(10, [[Moves.Climbing, Moves.LevelSlam, Moves.Peanut, Moves.Night]]), // 1 balloon in WinchRoom
             new Requirement(17, [ // 7 bananas in MushroomMiddle; 10 bananas in MushroomUpperExterior
                 [Moves.Climbing],
                 [Moves.Rocket],

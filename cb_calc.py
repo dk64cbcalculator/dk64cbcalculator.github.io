@@ -50,6 +50,7 @@ BASE_REQUIREMENTS = [
     # Moves for all kongs
     *["can_use_vines", "swim", "oranges", "barrels", "climbing", "cannons"],
     *["camera", "shockwave", "scope", "homing", "Slam", "levelSlam"],
+    "AnyGun",
     # Moves for single kongs
     *["coconut", "bongos", "grab", "strongKong", "blast"],
     *["peanut", "guitar", "charge", "jetpack", "spring"],
@@ -77,7 +78,7 @@ WIN_CONDITION_EVENTS = set([
 class Logic(LogicVarHolder):
     """Mock of the randomizer/Logic.py file.
 
-    Inherits LogicVarHolder so shared checks (HasGun, HasInstrument, CanLlamaSpit, ...) use the
+    Inherits LogicVarHolder so shared checks (HasInstrument, CanLlamaSpit, ...) use the
     real implementation instead of copies. __init__ is deliberately not called, so unset attributes
     fall through __getattr__ to "is this token required?"; we override only the data plumbing and
     the checks the calculator intentionally does not model.
@@ -114,6 +115,12 @@ class Logic(LogicVarHolder):
     def checkBarrier(self, barrier):
         """Check if a given barrier is in the requirements."""
         return barrier.name in self.reqs
+
+    def HasGun(self, kong):
+        """Check if a gun is in the requirements."""
+        if kong == Kongs.any:
+            return "AnyGun" in self.reqs # Batched into a single requirement so it can stay collapsed in the frontend.
+        return super().HasGun(kong)
 
     def CanSlamSwitch(self, level, default_requirement_level):
         """Check if a level slam is in the requirements."""
@@ -723,6 +730,7 @@ def compute_barrier_requirements(regions, region_requirements):
 MOVE_MAP = {
     **{"can_use_vines": "Vines", "swim": "Diving", "oranges": "Oranges", "barrels": "Barrels", "climbing": "Climbing", "cannons": "Cannons"},
     **{"Slam": "Slam", "levelSlam": "LevelSlam"},
+    **{"AnyGun": "AnyGun"},
     # Kong-specific
     **{"coconut": "Coconut", "bongos": "Bongos", "grab": "Grab", "strongKong": "Strong", "blast": "Blast"},
     **{"peanut": "Peanut", "guitar": "Guitar", "charge": "Charge", "jetpack": "Rocket", "spring": "Spring"},
@@ -851,6 +859,9 @@ def barriers_to_javascript(barrier_requirements, special_requirements):
         Events.WaterLowered.name: "Galleon Lowered Water",
         Events.ActivatedLighthouse.name: "Ship Spawned", # Depends on WaterRaised
         Events.ShipyardTreasureRoomOpened.name: "Treasure Room Open", # Depends on WaterRaised
+        # Fungi
+        Events.Night.name: "Fungi Night",
+        Events.Day.name: "Fungi Day",
     }
 
     move_map = dict(MOVE_MAP)

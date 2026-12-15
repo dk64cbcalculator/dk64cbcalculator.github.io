@@ -285,14 +285,6 @@
                             <h5>Starting Moves</h5>
                         </div>
                         <div class="form-check form-switch">
-                            <input class="form-check-input barrier-switch" type="checkbox" role="switch" id="switchClimbing">
-                            <label class="form-check-label" for="switchClimbing">Start with Climbing</label>
-                        </div>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input barrier-switch" type="checkbox" role="switch" id="switchSlam">
-                            <label class="form-check-label" for="switchSlam">Start with Green Slam</label>
-                        </div>
-                        <div class="form-check form-switch">
                             <input class="form-check-input barrier-switch" type="checkbox" role="switch" id="switchVines">
                             <label class="form-check-label" for="switchVines">Start with Vines</label>
                         </div>
@@ -307,6 +299,18 @@
                         <div class="form-check form-switch">
                             <input class="form-check-input barrier-switch" type="checkbox" role="switch" id="switchBarrels">
                             <label class="form-check-label" for="switchBarrels">Start with Barrels</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input barrier-switch" type="checkbox" role="switch" id="switchClimbing">
+                            <label class="form-check-label" for="switchClimbing">Start with Climbing</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input barrier-switch" type="checkbox" role="switch" id="switchCannons">
+                            <label class="form-check-label" for="switchCannons">Start with Cannons</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input barrier-switch" type="checkbox" role="switch" id="switchSlam">
+                            <label class="form-check-label" for="switchSlam">Start with Green Slam</label>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -458,18 +462,19 @@
                 static ["Primate Punch"] = Moves.Punch; // The exact name is used by dropdowns
                 static Gone = new Moves("Gorilla Gone");
                 // Training
-                static Climbing = new Moves("Climbing");
                 static Vines = new Moves("Vines");
                 static Diving = new Moves("Diving");
                 static Oranges = new Moves("Oranges");
                 static Barrels = new Moves("Barrels");
+                static Climbing = new Moves("Climbing");
+                static Cannons = new Moves("Cannons");
                 // Guns
                 static Coconut = new Moves.GunMove("Coconut");
                 static Peanut = new Moves.GunMove("Peanut");
                 static Grape = new Moves.GunMove("Grape");
                 static Feather = new Moves.GunMove("Feather");
                 static Pineapple = new Moves.GunMove("Pineapple");
-                static CheckOfLegends = new Moves.GunMove("All 5 Guns");
+                static AllGuns = new Moves.GunMove("All 5 Guns");
                 static AnyGun = new Moves("Any Gun");
                 static ["Any Gun"] = Moves.AnyGun; // The exact name is used by dropdowns
                 // Instruments
@@ -534,8 +539,7 @@
                 static ForestGreenTunnelPineapple = new Moves("Green Tunnel Opened (Pineapple)", [[Moves.Pineapple]], true);
                 static ForestGreenTunnelFeather = new Moves("Green Tunnel Opened (Feather)", [[Moves.Feather]], true);
                 static ForestYellowTunnel = new Moves("Yellow Tunnel Opened", [[Moves.Grape]], true);
-                static Night = new Moves("Fungi Night", [[Moves.AnyGun]], true);
-                static Day = new Moves("Fungi Day", [[Moves.AnyGun]], true);
+                static CheckOfLegends = new Moves("Check of Legends", [[Moves.AllGuns, Moves.Cannons]], true);
                 static CavesIglooPads = new Moves("Caves Igloo Pads Spawned", [[Moves.Rocket]], true);
                 static CryptDKEntry = new Moves("Castle Crypt Doors", [[Moves.Coconut]], true);
                 static CryptDiddyEntry = new Moves("Castle Crypt Doors", [[Moves.Peanut]], true);
@@ -761,6 +765,7 @@
                 "selectForestYellowTunnel", "switchForestDay",          "switchForestNight",    "switchCavesIgloo",         "switchCavesWalls",
                 "switchCryptDoors",         "switchClimbing",           "switchAllWarps",       "switchSlam",               "selectForestGreenTunnelFeather",
                 "selectForestGreenTunnelPineapple", "switchDiving",     "switchVines",          "switchOranges",            "switchBarrels",
+                "switchCannons",
             ];
 
             const switch_settings = [
@@ -784,14 +789,14 @@
 
                 const fullMedal = document.getElementById("cb-req-count").getAttribute("fullMedal");
                 const halfMedal = document.getElementById("cb-req-count").getAttribute("halfMedal");
-                return `${switch_str.toString(16)}|${select_indexes.join("")}|${fullMedal}|${halfMedal || 0}|1`
+                return `${switch_str.toString(16)}|${select_indexes.join("")}|${fullMedal}|${halfMedal || 0}|2`
             }
 
             function parseCustomPreset(json) {
                 let preset = { name: json.name, barriers: [], switchsanity: new Map() };
                 const segs = json.setstr.split("|");
                 const version = parseInt(segs[4]) || 0;
-                if (version > 1) return; // Unknown version 
+                if (version > 2) return; // Unknown version 
 
                 // Toggles
                 const raw_val = parseInt(segs[0], 16);
@@ -807,6 +812,10 @@
                 // Legacy handling for caves ice walls (now three flags)
                 if (preset.barriers.includes("switchCavesWalls")) {
                     preset.barriers.push("selectCavesGoneCave", "selectCavesSnideCave", "selectCavesBoulderCave");
+                }
+                // Cannons were added in v2; they are assumed enabled in earlier versions.
+                if (version < 2) {
+                    preset.barriers.push("switchCannons");
                 }
 
                 switch_settings.forEach((id, index) => {
@@ -961,12 +970,13 @@
                     "switchAztecIce": [Moves.TinyTempleIce],
                     "switchGalleonTreasure": [Moves.GalleonTreasure],
                     "switchCryptDoors": [Moves.CryptDKEntry, Moves.CryptDiddyEntry, Moves.CryptLankyEntry, Moves.CryptTinyEntry, Moves.CryptChunkyEntry],
-                    "switchClimbing": [Moves.Climbing],
-                    "switchSlam": [Moves.Slam],
                     "switchVines": [Moves.Vines],
                     "switchDiving": [Moves.Diving],
                     "switchOranges": [Moves.Oranges],
                     "switchBarrels": [Moves.Barrels],
+                    "switchClimbing": [Moves.Climbing],
+                    "switchCannons": [Moves.Cannons],
+                    "switchSlam": [Moves.Slam],
                     "switchAllWarps": [Moves.AllWarps],
                 };
                 opened_barriers = []
@@ -1188,7 +1198,7 @@
                 const instrument_moves = all_moves.filter(move => move instanceof Moves.InstrumentMove);
                 const expandMoves = (move_list) => {
                     move_list = move_list.slice();
-                    if (move_list.includes(Moves.CheckOfLegends)) {
+                    if (move_list.includes(Moves.AllGuns)) {
                         move_list.push(...gun_moves);
                     }
                     if (gun_moves.some(move => move_list.includes(move))) {
@@ -1215,7 +1225,7 @@
                 beat_permutations.sort((a, b) => (a.length > b.length) ? 1 : ((b.length > a.length) ? -1 : 0));
                 let filtered_permutations = []
                 // The randomizer only makes starting moves unhintable when you start with their whole group.
-                const starting_move_groups = [[Moves.Climbing], [Moves.Slam], [Moves.Vines, Moves.Diving, Moves.Oranges, Moves.Barrels]];
+                const starting_move_groups = [[Moves.Vines, Moves.Diving, Moves.Oranges, Moves.Barrels], [Moves.Climbing], [Moves.Cannons], [Moves.Slam]];
                 const fixed_starting_moves = [];
                 for (const group of starting_move_groups) {
                     if (group.every(move => opened_barriers.includes(move))) {

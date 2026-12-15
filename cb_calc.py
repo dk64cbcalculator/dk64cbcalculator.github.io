@@ -48,8 +48,9 @@ class MockSettings:
 
 BASE_REQUIREMENTS = [
     # Moves for all kongs
-    *["can_use_vines", "swim", "oranges", "barrels", "climbing"],
+    *["can_use_vines", "swim", "oranges", "barrels", "climbing", "cannons"],
     *["camera", "shockwave", "scope", "homing", "Slam", "levelSlam"],
+    "AnyGun",
     # Moves for single kongs
     *["coconut", "bongos", "grab", "strongKong", "blast"],
     *["peanut", "guitar", "charge", "jetpack", "spring"],
@@ -77,13 +78,11 @@ WIN_CONDITION_EVENTS = set([
 class Logic(LogicVarHolder):
     """Mock of the randomizer/Logic.py file.
 
-    Inherits LogicVarHolder so shared checks (HasGun, HasInstrument, CanLlamaSpit, ...) use the
+    Inherits LogicVarHolder so shared checks (HasInstrument, CanLlamaSpit, ...) use the
     real implementation instead of copies. __init__ is deliberately not called, so unset attributes
     fall through __getattr__ to "is this token required?"; we override only the data plumbing and
     the checks the calculator intentionally does not model.
     """
-
-    cannons = True  # TODO: Handle cannon shuffling
 
     def __init__(self, requirements):
         """Initialize the logic class with custom requirements."""
@@ -116,6 +115,12 @@ class Logic(LogicVarHolder):
     def checkBarrier(self, barrier):
         """Check if a given barrier is in the requirements."""
         return barrier.name in self.reqs
+
+    def HasGun(self, kong):
+        """Check if a gun is in the requirements."""
+        if kong == Kongs.any:
+            return "AnyGun" in self.reqs # Batched into a single requirement so it can stay collapsed in the frontend.
+        return super().HasGun(kong)
 
     def CanSlamSwitch(self, level, default_requirement_level):
         """Check if a level slam is in the requirements."""
@@ -357,20 +362,15 @@ def simplify_requirement(requirement, kong=None):
     A couple of the cases only apply once we know who is doing the collecting, so they are skipped
     for barriers, which anybody can open.
     """
-    # Special case #1: We require "night" and "day" separately from guns, but they are overlapping.
-    # If the requirement contains night or day access *and* one of the 5 guns, remove night/day.
-    if requirement.intersection({"coconut", "peanut", "grape", "feather", "pineapple"}):
-        requirement.discard(Events.Night.name)
-        requirement.discard(Events.Day.name)
-    # Special case #2: We require "levelSlam" (i.e. switch color) separately from just "slam" (i.e. pounding a box).
+    # Special case #1: We require "levelSlam" (i.e. switch color) separately from just "slam" (i.e. pounding a box).
     # If the requirement contains both, just report levelSlam (the more restrictive requirement)
     if requirement.intersection({"levelSlam"}):
         requirement.discard("Slam")
-    # Special case #3: We assume Enguarde is available if lanky is available.
+    # Special case #2: We assume Enguarde is available if lanky is available.
     if kong == Kongs.lanky:
         requirement.discard(Events.ShipyardEnguarde.name)
         requirement.discard(Events.LighthouseEnguarde.name)
-    # Special case #4: We assume kongs are implied if any kong-specific moves are required.
+    # Special case #3: We assume kongs are implied if any kong-specific moves are required.
     if requirement.intersection({"coconut", "bongos", "grab", "strongKong", "blast"}):
         requirement.discard("isdonkey")
         requirement.discard("donkey")
@@ -386,7 +386,7 @@ def simplify_requirement(requirement, kong=None):
     if requirement.intersection({"pineapple", "triangle", "punch", "hunkyChunky", "gorillaGone"}):
         requirement.discard("ischunky")
         requirement.discard("chunky")
-    # Special case #5: We assume kongs are implied for their own CBs
+    # Special case #4: We assume kongs are implied for their own CBs
     if kong is not None:
         requirement.discard("is" + kong.name.lower())
         requirement.discard(kong.name.lower())
@@ -655,8 +655,8 @@ def traverse_graph(regions, entry_region):
     return region_requirements
 
 
-def compute_cb_requirements(regions, region_requirements):
-    """Stage 3a: Compute the requirements to reach each CB/Bunch/Balloon.
+def compute_cb_requirements(regions, region_requirements, all_barrier_requirements):
+    """Stage 3b: Compute the requirements to reach each CB/Bunch/Balloon.
 
     We already parsed out the relevant collectible objects during our flatten_graph prepass.
     Now, it's time to actually make the magic happen, and use our knowledge of region and
@@ -682,6 +682,16 @@ def compute_cb_requirements(regions, region_requirements):
 
                     simplify_requirement(requirement, cb.kong)
 
+                    # Special case #5: Remove redundant barrier requirements.
+                    # If requirement already has all of the moves that are needed to activate a barrier, we don't need to list the barrier itself.
+                    for barrier, barrier_requirements in all_barrier_requirements.items():
+                        if barrier not in requirement:
+                            continue
+                        for barrier_requirement in barrier_requirements:
+                            if requirement.issuperset(barrier_requirement):
+                                requirement.discard(barrier)
+                                break
+
                     # Finally, once we're done processing all the hacks, add the requirements.
                     requirements_crossproduct.add(requirement)
 
@@ -694,7 +704,7 @@ def compute_cb_requirements(regions, region_requirements):
 
 
 def compute_barrier_requirements(regions, region_requirements):
-    """Stage 3b: Compute the requirements to open each barrier.
+    """Stage 3a: Compute the requirements to open each barrier.
 
     Barriers are specially handled during the loop -- they are added as "unsatisfiable",
     so that CBs locked behind a barrier will report the barrier itself as a specific requirement.
@@ -709,6 +719,8 @@ def compute_barrier_requirements(regions, region_requirements):
             for barrier_requirement in barrier_requirements:
                 for region_requirement in region_requirements[region]:
                     requirement = barrier_requirement | region_requirement
+                    if barrier in requirement:
+                        continue  # Barriers cannot be on the path to themselves. This prevents paths which walk backwards through a barrier and then re-open it.
                     simplify_requirement(requirement)
                     all_barrier_requirements[barrier].add(requirement)
 
@@ -716,8 +728,9 @@ def compute_barrier_requirements(regions, region_requirements):
 
 
 MOVE_MAP = {
-    **{"can_use_vines": "Vines", "swim": "Diving", "oranges": "Oranges", "barrels": "Barrels", "climbing": "Climbing"},
+    **{"can_use_vines": "Vines", "swim": "Diving", "oranges": "Oranges", "barrels": "Barrels", "climbing": "Climbing", "cannons": "Cannons"},
     **{"Slam": "Slam", "levelSlam": "LevelSlam"},
+    **{"AnyGun": "AnyGun"},
     # Kong-specific
     **{"coconut": "Coconut", "bongos": "Bongos", "grab": "Grab", "strongKong": "Strong", "blast": "Blast"},
     **{"peanut": "Peanut", "guitar": "Guitar", "charge": "Charge", "jetpack": "Rocket", "spring": "Spring"},
@@ -846,6 +859,9 @@ def barriers_to_javascript(barrier_requirements, special_requirements):
         Events.WaterLowered.name: "Galleon Lowered Water",
         Events.ActivatedLighthouse.name: "Ship Spawned", # Depends on WaterRaised
         Events.ShipyardTreasureRoomOpened.name: "Treasure Room Open", # Depends on WaterRaised
+        # Fungi
+        Events.Night.name: "Fungi Night",
+        Events.Day.name: "Fungi Day",
     }
 
     move_map = dict(MOVE_MAP)
@@ -1001,9 +1017,9 @@ if __name__ == "__main__":
 
         region_requirements = traverse_graph(regions, level["entry_region"])
 
-        cb_requirements = compute_cb_requirements(regions, region_requirements)
-
         barrier_requirements = compute_barrier_requirements(regions, region_requirements)
+
+        cb_requirements = compute_cb_requirements(regions, region_requirements, barrier_requirements)
 
         print("\tFinished level", level["name"])
 

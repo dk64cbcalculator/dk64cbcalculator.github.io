@@ -18,6 +18,12 @@ from randomizer.Enums.SwitchTypes import SwitchType
 from randomizer.Enums.Kongs import Kongs
 from randomizer.Enums.Items import Items
 from randomizer.Enums.Settings import ActivateAllBananaports, ClimbingStatus, TrainingBarrels
+try:
+    from randomizer.Enums.Settings import CannonStatus
+except ImportError:  # We are being imported in the v5 repo
+    class CannonStatus:
+        normal = 0
+    Settings.cannon_status = CannonStatus.normal
 from randomizer.Enums.Types import Types
 
 BARRIERS = {
@@ -171,12 +177,6 @@ def settings_to_config(str):
             config["barriers"] += BARRIERS[barrier.name]
     if settings.activate_all_bananaports == ActivateAllBananaports.all:
         config["barriers"].append("switchAllWarps")
-    # Climbing and Slam come from their own settings, but the calculator treats every move you start with the same way.
-    if settings.climbing_status == ClimbingStatus.normal:
-        config["starting_moves"].append("Climbing")
-    if settings.start_with_slam:
-        config["starting_moves"].append("Slam")
-
     moves_lists = zip(settings.starting_moves_lists, settings.starting_moves_list_counts)
     # Unshuffled training barrels give all four moves, even if the starting move lists don't include them.
     if settings.training_barrels == TrainingBarrels.normal:
@@ -191,6 +191,14 @@ def settings_to_config(str):
                 config["starting_moves"].append("Diving")
             elif move in TrainingBarrelAbilities():
                 config["starting_moves"].append(move.name)
+
+    # Climbing, Cannons, and Slam come from their own settings, but the calculator treats every move you start with the same way.
+    if settings.climbing_status == ClimbingStatus.normal:
+        config["starting_moves"].append("Climbing")
+    if settings.cannon_status == CannonStatus.normal:
+        config["starting_moves"].append("Cannons")
+    if settings.start_with_slam:
+        config["starting_moves"].append("Slam")
 
     config["full_medal"] = int(settings.medal_cb_req)
     if Types.HalfMedal in settings.shuffled_location_types:

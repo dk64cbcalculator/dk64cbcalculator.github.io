@@ -171,6 +171,8 @@ def settings_to_config(str):
     config = collections.defaultdict(list)
     config["galleon_water"] = {"lowered": "Low", "raised": "High"}[settings.galleon_water.name]
     config["fungi_time"] = {"day": "Day", "night": "Night", "dusk": "Dusk", "progressive": "Progressive"}[settings.fungi_time.name]
+    if hasattr(Types, "FungiTime") and Types.FungiTime in settings.shuffled_location_types:
+        config["fungi_time"] = "Shuffled"
 
     for barrier in settings.remove_barriers_selected:
         if BARRIERS[barrier.name]:

@@ -224,6 +224,7 @@
                                 <option value="Night">Night Start</option>
                                 <option value="Dusk">Dusk</option>
                                 <option value="Progressive">Progressive</option>
+                                <option value="Shuffled">Shuffled</option>
                             </select>
                         </div>
                         <div class="mt-3">
@@ -998,10 +999,28 @@
                 const water_level = document.getElementById("selectGalleonWater").value;
                 opened_barriers.push(water_level == "High" ? Moves.RaisedWater : Moves.LoweredWater);
 
-                // Dusk and Progressive aren't locked to either time, so they open both barriers.
-                const time_of_day = document.getElementById("selectForestTime").value;
-                if (time_of_day != "Night") opened_barriers.push(Moves.Day);
-                if (time_of_day != "Day") opened_barriers.push(Moves.Night);
+                // The Moves are static so we need to restore the 'barrierness' of them whenever the settings change.
+                Moves.Day.is_barrier = true;
+                Moves.Night.is_barrier = true;
+
+                switch (document.getElementById("selectForestTime").value) {
+                    case "Day":
+                        opened_barriers.push(Moves.Day);
+                        break;
+                    case "Night":
+                        opened_barriers.push(Moves.Night);
+                        break;
+                    case "Dusk":
+                    case "Progressive":
+                        opened_barriers.push(Moves.Day);
+                        opened_barriers.push(Moves.Night);
+                        break;
+                    case "Shuffled":
+                        // When time is shuffled, these moves are no longer barriers, they are now obtainable items.
+                        Moves.Day.is_barrier = false;
+                        Moves.Night.is_barrier = false;
+                        break;
+                }
             }
 
             for (let elem of document.querySelectorAll(".barrier-switch, .barrier-select, .switchsanity-select")) {

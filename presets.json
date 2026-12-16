@@ -148,7 +148,7 @@
     "hell": {
         "name": "Hell Mode",
         "galleon_water": "Low",
-        "fungi_time": "Progressive",
+        "fungi_time": "Shuffled",
         "full_medal": 85,
         "half_medal": 42,
         "switchsanity": {

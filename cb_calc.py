@@ -42,8 +42,8 @@ class MockSettings:
     galleon_water_internal = None
     fungi_time_internal = None
     shuffle_shops = False
-    lanky_freeing_kong = Kongs.donkey  # Vanilla: Donkey frees Lanky, so CanLlamaSpit needs his bongos
-    shuffled_location_types = []  # Disable the v6 time shuffle; day and night are special events anyways.
+    lanky_freeing_kong = Kongs.donkey  # Vanilla: Donkey frees Lanky, so CanLlamaSpit requires bongos
+    shuffled_location_types = []  # Disable the v6 time shuffle so that we get comprehensive data; the frontend handles the shuffle.
 
 
 BASE_REQUIREMENTS = [
